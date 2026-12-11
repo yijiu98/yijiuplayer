@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=YijiuPlayer
+GenericName=Video Player
+Comment=Lightweight video player based on libmpv
+Exec=yijiuplayer %F
+Icon=yijiuplayer
+Terminal=false
+Categories=AudioVideo;Video;Player;
+Keywords=Video;Player;MPV;
+MimeType=video/mp4;video/x-matroska;video/webm;video/avi;video/x-msvideo;video/msvideo;video/mpeg;video/quicktime;video/x-flv;video/x-ms-wmv;video/ogg;video/x-m4v;video/mp2t;video/x-theora+ogg;video/3gpp;audio/mpeg;audio/flac;audio/ogg;audio/x-wav;audio/aac;audio/mp4;audio/x-matroska;
