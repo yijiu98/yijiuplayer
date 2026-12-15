@@ -1,5 +1,6 @@
 #include <QApplication>
 #include <QImage>
+#include <QMenu>
 #include <QPainter>
 #include <QPixmap>
 #include <QSignalSpy>
@@ -162,6 +163,15 @@ void UiComponentsTest::playlistPanelLockAndDocuments()
     QVERIFY(panel.isLocked());
     QVERIFY(!panel.goBack());
     QVERIFY(!panel.model()->canGoBack());
+
+    // “…”管理按钮单击应立即弹出包含重命名/删除的菜单
+    auto *moreButton = panel.findChild<QToolButton *>(QStringLiteral("playlistMoreButton"));
+    QVERIFY(moreButton);
+    QCOMPARE(moreButton->popupMode(), QToolButton::InstantPopup);
+    QVERIFY(moreButton->menu());
+    QCOMPARE(moreButton->menu()->actions().size(), 2);
+    QCOMPARE(moreButton->menu()->actions().at(0)->text(), QStringLiteral("重命名当前列表"));
+    QCOMPARE(moreButton->menu()->actions().at(1)->text(), QStringLiteral("删除当前列表"));
 }
 
 void UiComponentsTest::playlistDelegatePaintsCurrentCard()

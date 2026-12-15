@@ -28,6 +28,7 @@
 - 调整工程结构：拆分 `src/core` 与 `src/ui`，抽出 `PlaylistPanel`、`ThemeManager`、`PlaylistItemDelegate`，拆出 `cmake/Packaging.cmake` 与 `tests/CMakeLists.txt`，并新增 UI 组件测试
 - 修正普通状态下按 Esc 会直接退出程序的问题（`Ctrl+Q` 退出）
 - 禁用 libmpv 磁盘缓存与独立进度记忆，启动时自动清理过期播放历史并限制历史上限
+- 修正播放列表“…”管理按钮因 `QToolButton` 默认延迟弹出导致单击无反应的问题
 - 自动迁移 0.1 的单列表及进度配置
 
 ## 0.1.0（2026-12-10）

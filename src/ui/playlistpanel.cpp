@@ -61,15 +61,18 @@ void PlaylistPanel::buildContent()
     m_tabs->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 
     auto *newButton = new QToolButton;
+    newButton->setObjectName(QStringLiteral("playlistNewButton"));
     newButton->setIcon(Icons::icon(Icons::Name::Add));
     newButton->setIconSize({14, 14});
     newButton->setFixedSize(24, 24);
     newButton->setToolTip(tr("新建播放列表"));
 
     auto *moreButton = new QToolButton;
+    moreButton->setObjectName(QStringLiteral("playlistMoreButton"));
     moreButton->setIcon(Icons::icon(Icons::Name::More));
     moreButton->setIconSize({14, 14});
     moreButton->setFixedSize(24, 24);
+    moreButton->setPopupMode(QToolButton::InstantPopup);  // 单击立即弹出管理菜单
     moreButton->setToolTip(tr("管理当前列表"));
     auto *listMenu = new QMenu(moreButton);
     listMenu->addAction(tr("重命名当前列表"), this, &PlaylistPanel::renamePlaylistRequested);
